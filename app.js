@@ -1,10 +1,6 @@
 const input = document.getElementById("mitene-input");
 const button = document.getElementById("mitene-button");
 const list = document.getElementById("mitene-list");
-
-const input = document.getElementById("mitene-input");
-const button = document.getElementById("mitene-button");
-const list = document.getElementById("mitene-list");
 const rikaiButton = document.getElementById("rikai-button");
 
 const items = JSON.parse(localStorage.getItem("sharedItems") || "[]");
@@ -41,13 +37,10 @@ button.addEventListener("click", () => {
     input.value = "";
 });
 
-rikaiButton.addEventListener("click", () => {
-    if (items.length === 0) {
-        return;
-    }
-
-    understood = items.length;
-    localStorage.setItem("understoodCount", understood);
-
-    showItems();
-});
+if (rikaiButton) {
+    rikaiButton.addEventListener("click", () => {
+        understood = items.length;
+        localStorage.setItem("understoodCount", understood);
+        showItems();
+    });
+}
