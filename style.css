@@ -69,12 +69,47 @@ h1::after {
   min-height: 54px;
   padding: 12px 16px;
   font-size: 16px; /* 16px 未満だと iPhone で入力時に画面が拡大される */
+  font-family: inherit; /* テキストエリアもページと同じ文字にする */
+  line-height: 1.5;
   color: inherit;
   background: #ffffff;
   border: 2px solid #ffffff;
   border-radius: 14px;
   box-shadow: 0 4px 14px var(--shadow);
   transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical; /* 縦にだけ伸ばせる（横に伸ばすと崩れるため） */
+}
+
+/* 「理解した」ボタン：一覧の下に、大きく押しやすく */
+#rikai-button {
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+  min-height: 52px;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: bold;
+  font-family: inherit;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: var(--main);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px var(--shadow);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+#rikai-button::before {
+  content: "✓ ";
+}
+
+#rikai-button:hover {
+  background: var(--main-dark);
+}
+
+#rikai-button:active {
+  transform: scale(0.97);
 }
 
 #mitene-input::placeholder {
