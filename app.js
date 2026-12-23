@@ -312,14 +312,29 @@ function createCard(item) {
     deleteBtn.type = "button";
     deleteBtn.className = "delete-btn";
     deleteBtn.textContent = "削除";
-    deleteBtn.addEventListener("click", () => {
-        const idx = items.indexOf(item);
-        if (idx !== -1) {
-            items.splice(idx, 1);
-            saveItems();
-            showItems();
-        }
-    });
+   deleteBtn.addEventListener("click", () => {
+    const password = prompt("削除用パスワードを入力してください。");
+
+    if (password === null) {
+        return;
+    }
+
+    if (password !== DELETE_PASSWORD) {
+        alert("パスワードが違います。");
+        return;
+    }
+
+    if (!confirm("この共有事項を本当に削除しますか？")) {
+        return;
+    }
+
+    const idx = items.indexOf(item);
+    if (idx !== -1) {
+        items.splice(idx, 1);
+        saveItems();
+        showItems();
+    }
+});
     infoRight.appendChild(deleteBtn);
 
     info.append(infoLeft, infoRight);
