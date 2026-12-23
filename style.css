@@ -1,578 +1,236 @@
 /* ヨマセル：見た目（style.css）
-   方針：スマホで押しやすい・読みやすい・あたたかみのあるオレンジとクリーム色 */
+   方針：スマホで押しやすい・読みやすい・あたたかみのあるオレンジとクリーム色
+   文字：アプリ名・月・大きいボタンは Mochiy Pop One、それ以外は Noto Sans JP */
 
 :root {
-  --main: #d9774b;        /* メインのテラコッタ */
-  --main-dark: #b95d34;   /* 押したとき */
-  --main-light: #fbe9dc;  /* 薄いオレンジ */
-  --urgent: #c93b2b;      /* 緊急・未読強調の赤 */
-  --urgent-light: #fdeceb;
-  --text: #3d2b22;        /* こげ茶の文字 */
-  --sub: #8a7264;
+  --main: #bd5f35;        /* 見出しの帯（白い文字が読める濃さのオレンジ） */
+  --main-dark: #a34d27;   /* ボタン */
+  --main-light: #fbe9dc;
+  --text: #3d2b22;
+  --sub: #75604f;
   --line: #ecd5c3;
-  --bg: #fdf6ee;          /* クリーム色の背景 */
-  --shadow: rgba(150, 80, 40, 0.18);
+  --bg: #fdf6ee;
+  --pop: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Meiryo", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
+/* display を指定した部品でも、hidden のときは必ず隠す */
+[hidden] { display: none !important; }
 
 body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  align-content: start;
-  margin: 0 auto;
-  padding: 0 16px 60px;
-  max-width: 620px;
-  min-height: 100vh;
-  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
-  background:
-    linear-gradient(180deg, var(--main) 0, var(--main) 145px, var(--bg) 145px);
+  background: var(--bg);
 }
 
-/* 見出し */
-h1 {
-  margin: 0 -16px 4px;
-  padding: 24px 16px 18px;
-  font-size: 30px;
+p { margin: 0; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--pop);
+  font-weight: 400;
   line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+
+/* ---- 名前の画面 ---- */
+.hero {
+  padding: 72px 16px 52px;
   color: #ffffff;
   text-align: center;
-  letter-spacing: 0.12em;
-}
-
-h1::after {
-  content: "共有事項を、ちゃんと読ませて届ける";
-  display: block;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: normal;
-  letter-spacing: 0.08em;
-  opacity: 0.9;
-}
-
-/* 投稿ボックス */
-.post-box {
-  background: #ffffff;
-  padding: 12px;
-  border-radius: 16px;
-  box-shadow: 0 4px 14px var(--shadow);
-}
-
-#mitene-input {
-  width: 100%;
-  min-height: 88px;
-  padding: 10px 12px;
-  font-size: 16px;
-  font-family: inherit;
-  color: inherit;
-  background: var(--bg);
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  resize: vertical;
-}
-
-#mitene-input:focus {
-  outline: none;
-  border-color: var(--main);
-  background: #ffffff;
-}
-
-.post-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.urgent-check {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--urgent);
-  cursor: pointer;
-}
-
-.urgent-check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--urgent);
-}
-
-#mitene-button {
-  min-width: 96px;
-  min-height: 44px;
-  padding: 0 22px;
-  font-size: 16px;
-  font-weight: bold;
-  letter-spacing: 0.1em;
-  color: #ffffff;
   background: var(--main);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.05s;
 }
 
-#mitene-button:hover {
-  background: var(--main-dark);
-}
+.hero .logo { font-size: 46px; }
+.hero p { margin-top: 10px; font-size: 15px; }
 
-#mitene-button:active {
-  transform: scale(0.97);
-}
-
-/* スタッフ名簿設定 */
-.staff-manager {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 10px 14px;
-  font-size: 14px;
-}
-
-.staff-manager summary {
-  font-weight: bold;
-  color: var(--sub);
-  cursor: pointer;
-}
-
-.staff-form {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-#staff-add-input {
-  flex: 1;
-  min-width: 0;
-  padding: 8px 12px;
-  font-size: 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-#staff-add-button {
-  padding: 0 16px;
-  font-weight: bold;
-  color: var(--main);
-  background: var(--main-light);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-#staff-tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-
-.staff-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  font-size: 13px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.staff-tag button {
-  border: none;
-  background: none;
-  color: var(--sub);
-  font-weight: bold;
-  cursor: pointer;
-  padding: 0 2px;
-}
-
-/* 答える人の選択エリア */
-.reader-box {
-  background: #ffffff;
-  padding: 14px;
-  border-radius: 14px;
-  border: 2px solid var(--line);
+#name-form {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 24px;
 }
 
 #name-label {
   display: block;
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-#quick-name-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
   margin-bottom: 8px;
+  font-family: var(--pop);
+  font-size: 17px;
 }
 
-#quick-name-buttons:empty {
-  display: none;
-}
-
-.quick-name-btn {
-  padding: 6px 12px;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.quick-name-btn.is-active {
-  color: #ffffff;
-  background: var(--main);
-  border-color: var(--main);
-  font-weight: bold;
-}
-
-#name-input {
+/* 文字が 16px 未満だと、iPhone で入力時に画面が拡大される */
+#name-input,
+#mitene-input {
   width: 100%;
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: 16px;
+  min-height: 54px;
+  padding: 12px 16px;
   color: inherit;
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
 }
 
-#name-input:focus {
+::placeholder { color: #8a7264; opacity: 1; }
+
+#name-input:focus,
+#mitene-input:focus {
   outline: none;
   border-color: var(--main);
+  box-shadow: 0 0 0 4px rgba(189, 95, 53, 0.25);
 }
 
-#name-message {
-  margin: 6px 0 0;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--urgent);
+#name-message { margin-top: 6px; font-size: 14px; color: #b3261e; }
+
+#start-button,
+#mitene-button {
+  font-family: var(--pop);
+  color: #ffffff;
+  background: var(--main-dark);
+  border: none;
+  border-radius: 14px;
 }
 
-#name-message:empty {
-  display: none;
+#start-button { width: 100%; min-height: 54px; margin-top: 14px; font-size: 19px; }
+.note { margin-top: 14px; font-size: 13px; color: var(--sub); }
+
+/* ---- 共有事項の画面 ---- */
+#main-screen { max-width: 600px; margin: 0 auto; padding: 0 16px 48px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 14px 16px;
+  color: #ffffff;
+  background: var(--main);
 }
 
-.unread-counter {
-  margin: 8px 0 0;
+header .logo { flex: none; font-size: 25px; }
+
+#change-name-button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 14px;
+  overflow: hidden;
   font-size: 13px;
-  font-weight: bold;
-  color: var(--main-dark);
+  color: #ffffff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--main-dark);
+  border: none;
+  border-radius: 999px;
 }
 
-.unread-counter:empty {
-  display: none;
+/* 月が増えたら、横に送って選ぶ */
+#month-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 14px 16px;
+  overflow-x: auto;
 }
 
-/* 一覧 */
-#mitene-list {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
+#month-tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 4px 16px;
+  font-size: 13px;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
 }
+
+#month-tabs b { margin: 0 1px; font-family: var(--pop); font-size: 20px; font-weight: 400; }
+
+.badge {
+  margin-left: 7px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--main-dark);
+  border-radius: 999px;
+}
+
+#month-tabs button[aria-pressed="true"] { color: #ffffff; background: var(--main-dark); border-color: var(--main-dark); }
+#month-tabs button[aria-pressed="true"] .badge { color: var(--main-dark); background: #ffffff; }
+
+.entry { display: flex; gap: 8px; }
+#mitene-input { flex: 1; min-width: 0; height: 54px; resize: vertical; }
+#mitene-button { flex: none; min-width: 76px; height: 54px; font-size: 17px; }
+
+#mitene-message { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--main-dark); }
+#mitene-message:empty { display: none; }
+
+#mitene-list { margin: 14px 0 0; padding: 0; list-style: none; }
 
 #mitene-list:empty::before {
-  content: "まだ共有事項はありません。上の欄に入力して「登録」を押してください。";
+  content: "この月の共有事項はありません。";
   display: block;
-  padding: 28px 20px;
+  padding: 28px 16px;
   font-size: 14px;
   color: var(--sub);
   text-align: center;
-  background: #ffffff;
   border: 2px dashed var(--line);
   border-radius: 14px;
 }
 
-/* カード1件 */
 #mitene-list li {
-  position: relative;
-  margin-bottom: 14px;
-  padding: 16px;
+  margin-bottom: 12px;
+  padding: 12px 16px 14px;
+  overflow-wrap: anywhere; /* 長い文や URL でもはみ出さない */
   background: #ffffff;
-  border: 2px solid transparent;
-  border-radius: 16px;
+  border-left: 5px solid transparent;
+  border-radius: 14px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  overflow-wrap: anywhere;
 }
 
-/* 選択中の人がまだ未回答のカード強調 */
-#mitene-list li.is-unread {
-  border-color: var(--main);
-  background: #fffdfb;
-}
+#mitene-list li.is-unanswered { border-left-color: var(--main); }
+#mitene-list li.is-new { animation: pop-in 0.3s ease-out; }
 
-/* 緊急かつ未回答のカード */
-#mitene-list li.is-urgent {
-  border-color: var(--urgent);
-}
+.item-info { display: flex; justify-content: space-between; min-height: 21px; font-size: 13px; color: var(--sub); }
+.is-unanswered .item-state { font-weight: 700; color: var(--main-dark); }
 
-#mitene-list li.is-new {
-  animation: pop-in 0.25s ease-out;
-}
+/* pre-wrap で入力どおりに改行する。長い文は枠の中でスクロールさせる */
+.item-text { max-height: 180px; margin: 2px 0 4px; overflow-y: auto; font-size: 17px; font-weight: 500; white-space: pre-wrap; }
+.scroll-hint { font-size: 13px; font-weight: 700; color: var(--main-dark); }
+.scroll-hint:empty { display: none; }
 
-/* カード上部ヘッダー（バッジ＋削除ボタン） */
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.badge-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.badge {
-  display: inline-block;
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 999px;
-}
-
-.badge-num {
-  color: var(--main);
-  background: var(--main-light);
-}
-
-.badge-urgent {
-  color: #ffffff;
-  background: var(--urgent);
-}
-
-.badge-unread {
-  color: var(--urgent);
-  background: var(--urgent-light);
-  border: 1px solid var(--urgent);
-}
-
-.badge-done {
-  color: #2e7d32;
-  background: #e8f5e9;
-}
-
-.delete-btn {
-  padding: 4px 10px;
-  font-size: 12px;
-  color: var(--sub);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.delete-btn:hover {
-  color: var(--urgent);
-  border-color: var(--urgent);
-}
-
-/* 読了進捗バー */
-.read-progress {
-  width: 100%;
-  height: 6px;
-  background: var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.read-progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--main);
-  transition: width 0.2s ease;
-}
-
-/* スクロール＆段落チェック領域 */
-.item-body {
-  max-height: 220px;
-  overflow-y: auto;
-  padding: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-/* 段落ごとの指差し確認行 */
-.paragraph-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.paragraph-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.paragraph-row:first-child {
-  padding-top: 0;
-}
-
-.paragraph-check {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-top: 3px;
-  accent-color: var(--main);
-  cursor: pointer;
-}
-
-.paragraph-text {
-  margin: 0;
-  white-space: pre-wrap;
-  flex: 1;
-}
-
-.paragraph-row.is-checked .paragraph-text {
-  color: var(--sub);
-}
-
-/* 重要キーワードの伏せ字ボタン */
-.keyword-mask {
-  display: inline-block;
-  padding: 1px 8px;
-  margin: 0 2px;
-  font-size: 14px;
-  font-weight: bold;
-  color: #ffffff;
-  background: var(--urgent);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  vertical-align: baseline;
-}
-
-.keyword-mask.is-revealed {
-  color: var(--urgent);
-  background: var(--urgent-light);
-  border: 1px solid var(--urgent);
-  cursor: default;
-}
-
-/* 読了条件の案内表示 */
-.lock-status {
-  margin: 8px 0 0;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: bold;
+#mitene-list li button {
+  min-height: 42px;
+  margin: 6px 8px 6px 0;
+  padding: 6px 16px;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--main-dark);
   background: var(--main-light);
-  border-radius: 10px;
-}
-
-.lock-status:empty {
-  display: none;
-}
-
-/* 回答ボタン群 */
-.action-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.answer-btn {
-  padding: 9px 16px;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--main);
-  background: var(--main-light);
   border: 1px solid var(--line);
   border-radius: 999px;
-  cursor: pointer;
-  transition: opacity 0.2s, background 0.15s, color 0.15s;
 }
 
-.answer-btn:disabled {
-  color: var(--sub);
-  background: #eeeeee;
-  border-color: #dddddd;
-  opacity: 0.65;
-  cursor: not-allowed;
-}
+#mitene-list li button[aria-pressed="true"] { color: #ffffff; background: var(--main-dark); }
+#mitene-list li button:disabled { color: var(--sub); background: #eeeeee; border-color: #dddddd; cursor: not-allowed; }
 
-.answer-btn:not(:disabled)[aria-pressed="true"],
-.answer-btn:not(:disabled):hover {
-  color: #ffffff;
-  background: var(--main);
-}
-
-/* 質問メモ入力エリア（「理解してない」選択時） */
-.question-box {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.question-input {
-  flex: 1;
-  min-width: 0;
-  padding: 6px 10px;
-  font-size: 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.question-save-btn {
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: bold;
-  color: #ffffff;
-  background: var(--sub);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-/* 回答集計・未確認者表示 */
-.summary-box {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--sub);
-}
-
-.summary-box p {
-  margin: 4px 0 0;
-}
-
-.unconfirmed-text {
-  color: var(--urgent);
-  font-weight: bold;
-}
+.answer-summary { font-size: 13px; color: var(--sub); }
 
 @keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mitene-list li.is-new { animation: none; }
 }

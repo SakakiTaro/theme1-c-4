@@ -4,46 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ヨマセル</title>
+  <!-- 文字の種類（Google Fonts・無料）。見出しは Mochiy Pop One、本文は Noto Sans JP -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>ヨマセル</h1>
+  <!-- 最初の画面：名前を入れる -->
+  <main id="name-screen">
+    <div class="hero">
+      <h1 class="logo">ヨマセル</h1>
+      <p>共有事項を、ちゃんと届ける</p>
+    </div>
+    <form id="name-form">
+      <label for="name-input" id="name-label">あなたの名前</label>
+      <input type="text" id="name-input" placeholder="例：さくら" maxlength="20" autocomplete="off">
+      <!-- 名前が空のまま進もうとしたときの注意文 -->
+      <p id="name-message" role="alert"></p>
+      <button type="submit" id="start-button">はじめる</button>
+      <p class="note">答えた人の一覧に、この名前が出ます</p>
+    </form>
+  </main>
 
-  <!-- 共有事項の入力エリア -->
-  <section class="post-box" aria-label="共有事項の登録">
-    <textarea id="mitene-input" placeholder="共有事項を入力&#10;※空行で段落を分けると確認チェックが付きます&#10;※【重要語句】のように囲むとタップ確認になります"></textarea>
-    <div class="post-controls">
-      <label class="urgent-check">
-        <input type="checkbox" id="urgent-input">
-        <span>【必読・緊急】として強調する</span>
-      </label>
+  <!-- 次の画面：共有事項を月ごとに見る。はじめは隠しておき、app.js が切り替える -->
+  <main id="main-screen" hidden>
+    <header>
+      <h1 class="logo">ヨマセル</h1>
+      <button type="button" id="change-name-button"></button>
+    </header>
+    <!-- 月のタブは app.js が作る -->
+    <nav id="month-tabs" aria-label="月を選ぶ"></nav>
+    <div class="entry">
+      <textarea id="mitene-input" placeholder="共有事項を入力" aria-label="共有事項"></textarea>
       <button type="button" id="mitene-button">登録</button>
     </div>
-  </section>
-
-  <!-- スタッフ名簿管理（未確認者を特定するため） -->
-  <details class="staff-manager">
-    <summary>スタッフ名簿の設定（未確認者の表示用）</summary>
-    <div class="staff-form">
-      <input type="text" id="staff-add-input" placeholder="スタッフ名を追加（例：田中）" maxlength="20">
-      <button type="button" id="staff-add-button">追加</button>
-    </div>
-    <ul id="staff-tag-list"></ul>
-  </details>
-
-  <!-- 答える人の選択・入力エリア -->
-  <section class="reader-box" aria-label="確認者の選択">
-    <label for="name-input" id="name-label">あなたの名前（答える人）</label>
-    <!-- 登録済みスタッフのワンタップ切り替えボタン -->
-    <div id="quick-name-buttons"></div>
-    <input type="text" id="name-input" placeholder="または直接名前を入力" maxlength="20" autocomplete="off">
-    <p id="name-message" role="alert"></p>
-    <p id="unread-counter" class="unread-counter"></p>
-  </section>
-
-  <!-- 共有事項一覧 -->
-  <ul id="mitene-list"></ul>
-
+    <p id="mitene-message" role="status"></p>
+    <ul id="mitene-list"></ul>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
