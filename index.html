@@ -8,18 +8,42 @@
 </head>
 <body>
   <h1>ヨマセル</h1>
-  <textarea id="mitene-input" placeholder="共有事項を入力"></textarea>
-  <button type="button" id="mitene-button">登録</button>
 
-  <!-- 誰が答えたかを記録するための名前欄。
-       label の for と input の id をそろえると、文字を押しても入力欄が選ばれる -->
-  <label for="name-input" id="name-label">あなたの名前（答える人）</label>
-  <input type="text" id="name-input" placeholder="例：ニックネーム" maxlength="20" autocomplete="off">
-  <!-- 名前が空のまま答えたときの注意文。role="alert" で読み上げソフトにも伝わる -->
-  <p id="name-message" role="alert"></p>
+  <!-- 共有事項の入力エリア -->
+  <section class="post-box" aria-label="共有事項の登録">
+    <textarea id="mitene-input" placeholder="共有事項を入力&#10;※空行で段落を分けると確認チェックが付きます&#10;※【重要語句】のように囲むとタップ確認になります"></textarea>
+    <div class="post-controls">
+      <label class="urgent-check">
+        <input type="checkbox" id="urgent-input">
+        <span>【必読・緊急】として強調する</span>
+      </label>
+      <button type="button" id="mitene-button">登録</button>
+    </div>
+  </section>
 
-  <!-- 「理解した」ボタンは共有事項ごとに必要なので、ここには置かず app.js が1件ずつ作る -->
+  <!-- スタッフ名簿管理（未確認者を特定するため） -->
+  <details class="staff-manager">
+    <summary>スタッフ名簿の設定（未確認者の表示用）</summary>
+    <div class="staff-form">
+      <input type="text" id="staff-add-input" placeholder="スタッフ名を追加（例：田中）" maxlength="20">
+      <button type="button" id="staff-add-button">追加</button>
+    </div>
+    <ul id="staff-tag-list"></ul>
+  </details>
+
+  <!-- 答える人の選択・入力エリア -->
+  <section class="reader-box" aria-label="確認者の選択">
+    <label for="name-input" id="name-label">あなたの名前（答える人）</label>
+    <!-- 登録済みスタッフのワンタップ切り替えボタン -->
+    <div id="quick-name-buttons"></div>
+    <input type="text" id="name-input" placeholder="または直接名前を入力" maxlength="20" autocomplete="off">
+    <p id="name-message" role="alert"></p>
+    <p id="unread-counter" class="unread-counter"></p>
+  </section>
+
+  <!-- 共有事項一覧 -->
   <ul id="mitene-list"></ul>
+
   <script src="app.js"></script>
 </body>
 </html>
