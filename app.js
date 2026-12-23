@@ -22,6 +22,7 @@ const list = document.getElementById("mitene-list");
 
 const UNDERSTOOD = "理解した";
 const NOT_UNDERSTOOD = "理解してない";
+const DELETE_PASSWORD = "mitaka";
 
 const STORAGE_KEY = "sharedItemsV2";
 const NAME_KEY = "yomaseruName";
