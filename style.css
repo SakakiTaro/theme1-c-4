@@ -205,10 +205,29 @@ h1::after {
 }
 
 /* 共有事項の文章。
-   HTML は普通、改行を空白として扱う。pre-wrap にすると入力どおりに改行される */
+   HTML は普通、改行を空白として扱う。pre-wrap にすると入力どおりに改行される
+   長文でも画面を埋め尽くさないよう、一定の高さを超えたら枠内でスクロールさせる */
 .item-text {
   margin: 0;
+  max-height: 180px;       /* 約6〜7行分の高さ */
+  overflow-y: auto;        /* はみ出た分は縦スクロール */
+  padding: 12px;
   white-space: pre-wrap;
+  background: var(--bg);   /* 薄いクリーム色にして「ここがスクロール枠」と分かりやすくする */
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* スクロールを促す案内文（JS で必要なときだけ表示） */
+.scroll-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--main);
+}
+
+.scroll-hint:empty {
+  display: none;
 }
 
 /* 誰が答えたかの一覧 */
@@ -228,11 +247,22 @@ h1::after {
   border: 1px solid var(--line);
   border-radius: 999px;
   cursor: pointer;
+  transition: opacity 0.2s, background 0.15s, color 0.15s;
 }
 
-/* hover のほかに、自分が選んだ答え（aria-pressed="true"）も濃い色にする */
-#mitene-list li button[aria-pressed="true"],
-#mitene-list li button:hover {
+/* まだ最後まで読んでいない（disabled）ときのボタン見た目 */
+#mitene-list li button:disabled {
+  color: var(--sub);
+  background: #eeeeee;
+  border-color: #dddddd;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* hover のほかに、自分が選んだ答え（aria-pressed="true"）も濃い色にする
+   ※ :not(:disabled) を付けて、押せないボタンがホバーで反応しないようにする */
+#mitene-list li button:not(:disabled)[aria-pressed="true"],
+#mitene-list li button:not(:disabled):hover {
   color: #ffffff;
   background: var(--main);
 }

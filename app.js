@@ -107,14 +107,47 @@ function showItems() {
         text.className = "item-text";
         text.textContent = item.text;
 
+        const scrollHint = document.createElement("p");
+        scrollHint.className = "scroll-hint";
+
+        const understoodBtn = createAnswerButton(item, UNDERSTOOD);
+        const notUnderstoodBtn = createAnswerButton(item, NOT_UNDERSTOOD);
+
+        // 最初はボタンを無効化しておく（短い文章ならすぐ下の判定で有効になる）
+        understoodBtn.disabled = true;
+        notUnderstoodBtn.disabled = true;
+
         listItem.append(
             text,
-            createAnswerButton(item, UNDERSTOOD),
-            createAnswerButton(item, NOT_UNDERSTOOD),
+            scrollHint,
+            understoodBtn,
+            notUnderstoodBtn,
             createAnswerSummary(item, UNDERSTOOD),
             createAnswerSummary(item, NOT_UNDERSTOOD)
         );
         list.appendChild(listItem);
+
+        // 画面に追加（append）した直後でないと高さが測れないため、ここで判定する
+        const unlockIfRead = () => {
+            // 全体の高さ(scrollHeight) - スクロール位置(scrollTop) <= 表示枠の高さ(clientHeight) + 余裕4px
+            const isBottom =
+                text.scrollHeight - text.scrollTop <= text.clientHeight + 4;
+
+            if (isBottom) {
+                understoodBtn.disabled = false;
+                notUnderstoodBtn.disabled = false;
+                scrollHint.textContent = ""; // 読み終わったら案内を消す
+            }
+        };
+
+        // 最初の判定：スクロール不要な短い文章ならこの瞬間にロック解除される
+        unlockIfRead();
+
+        // まだロック中（＝長文でスクロールが必要）なら案内を出してスクロールを監視
+        if (understoodBtn.disabled) {
+            scrollHint.textContent = "↓ 最後までスクロールするとボタンを押せます";
+            text.addEventListener("scroll", unlockIfRead);
+        }
     });
 }
 
