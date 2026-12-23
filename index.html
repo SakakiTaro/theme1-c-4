@@ -9,19 +9,31 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 最初の画面：名前を入れる -->
+  <!-- 最初の画面：名前を入れる（または登録スタッフから選ぶ） -->
   <main id="name-screen">
     <div class="hero">
       <h1 class="logo">ヨマセル</h1>
-      <p>共有事項を、ちゃんと届ける</p>
+      <p>共有事項を、ちゃんと読ませて届ける</p>
     </div>
     <form id="name-form">
       <label for="name-input" id="name-label">あなたの名前</label>
+      <!-- 登録済みスタッフのワンタップ選択ボタン -->
+      <div id="quick-name-buttons"></div>
       <input type="text" id="name-input" placeholder="例：さくら" maxlength="20" autocomplete="off">
       <!-- 名前が空のまま進もうとしたときの注意文 -->
       <p id="name-message" role="alert"></p>
       <button type="submit" id="start-button">はじめる</button>
       <p class="note">答えた人の一覧に、この名前が出ます</p>
+
+      <!-- スタッフ名簿の管理（未確認者を特定するため） -->
+      <details class="staff-manager">
+        <summary>スタッフ名簿の設定（未確認者の表示用）</summary>
+        <div class="staff-form">
+          <input type="text" id="staff-add-input" placeholder="スタッフ名を追加（例：田中）" maxlength="20">
+          <button type="button" id="staff-add-button">追加</button>
+        </div>
+        <ul id="staff-tag-list"></ul>
+      </details>
     </form>
   </main>
 
@@ -33,10 +45,18 @@
     </header>
     <!-- 月のタブは app.js が作る -->
     <nav id="month-tabs" aria-label="月を選ぶ"></nav>
+
     <div class="entry">
-      <textarea id="mitene-input" placeholder="共有事項を入力" aria-label="共有事項"></textarea>
-      <button type="button" id="mitene-button">登録</button>
+      <textarea id="mitene-input" placeholder="共有事項を入力&#10;※空行で段落を分けると確認チェックが付きます&#10;※【重要語句】のように囲むとタップ確認になります" aria-label="共有事項"></textarea>
+      <div class="entry-controls">
+        <label class="urgent-check">
+          <input type="checkbox" id="urgent-input">
+          <span>【必読・緊急】として強調する</span>
+        </label>
+        <button type="button" id="mitene-button">登録</button>
+      </div>
     </div>
+
     <p id="mitene-message" role="status"></p>
     <ul id="mitene-list"></ul>
   </main>
