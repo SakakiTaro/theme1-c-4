@@ -10,9 +10,16 @@
   <h1>ヨマセル</h1>
   <textarea id="mitene-input" placeholder="共有事項を入力"></textarea>
   <button type="button" id="mitene-button">登録</button>
+
+  <!-- 誰が答えたかを記録するための名前欄。
+       label の for と input の id をそろえると、文字を押しても入力欄が選ばれる -->
+  <label for="name-input" id="name-label">あなたの名前（答える人）</label>
+  <input type="text" id="name-input" placeholder="例：ニックネーム" maxlength="20" autocomplete="off">
+  <!-- 名前が空のまま答えたときの注意文。role="alert" で読み上げソフトにも伝わる -->
+  <p id="name-message" role="alert"></p>
+
+  <!-- 「理解した」ボタンは共有事項ごとに必要なので、ここには置かず app.js が1件ずつ作る -->
   <ul id="mitene-list"></ul>
-  <button type="button" id="rikai-button">理解した</button>
-  <ul id="rikai-list"></ul>
   <script src="app.js"></script>
 </body>
 </html>
