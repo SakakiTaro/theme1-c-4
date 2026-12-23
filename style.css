@@ -2,9 +2,11 @@
    方針：スマホで押しやすい・読みやすい・あたたかみのあるオレンジとクリーム色 */
 
 :root {
-  --main: #d9774b;        /* メインのテラコッタ（あたたかいオレンジ） */
+  --main: #d9774b;        /* メインのテラコッタ */
   --main-dark: #b95d34;   /* 押したとき */
   --main-light: #fbe9dc;  /* 薄いオレンジ */
+  --urgent: #c93b2b;      /* 緊急・未読強調の赤 */
+  --urgent-light: #fdeceb;
   --text: #3d2b22;        /* こげ茶の文字 */
   --sub: #8a7264;
   --line: #ecd5c3;
@@ -16,33 +18,27 @@
   box-sizing: border-box;
 }
 
-/* ページ全体：中央に1枚のカードのように並べる
-   入力欄とボタンは横並び、それ以外は横幅いっぱい */
 body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto; /* 入力欄が縮めるようにする（はみ出し防止） */
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   align-content: start;
   margin: 0 auto;
-  padding: 0 16px 48px;
-  max-width: 600px;
+  padding: 0 16px 60px;
+  max-width: 620px;
   min-height: 100vh;
   font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
   background:
-    linear-gradient(180deg, var(--main) 0, var(--main) 150px, var(--bg) 150px);
+    linear-gradient(180deg, var(--main) 0, var(--main) 145px, var(--bg) 145px);
 }
 
-body > * {
-  grid-column: 1 / -1;    /* あとから部品が増えても、横幅いっぱいに並ぶ */
-}
-
-/* 見出し：上のオレンジの帯の中に白文字＋ひとこと */
+/* 見出し */
 h1 {
-  margin: 0 -16px 8px;
-  padding: 28px 16px 22px;
+  margin: 0 -16px 4px;
+  padding: 24px 16px 18px;
   font-size: 30px;
   line-height: 1.2;
   color: #ffffff;
@@ -51,113 +47,247 @@ h1 {
 }
 
 h1::after {
-  content: "共有事項を、ちゃんと届ける";
+  content: "共有事項を、ちゃんと読ませて届ける";
   display: block;
   margin-top: 8px;
   font-size: 13px;
   font-weight: normal;
   letter-spacing: 0.08em;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
-/* 入力欄 */
-#mitene-input {
-  grid-column: 1;
-  width: 100%;
-  min-width: 0;
-  min-height: 54px;
-  padding: 12px 16px;
-  font-size: 16px; /* 16px 未満だと iPhone で入力時に画面が拡大される */
-  color: inherit;
+/* 投稿ボックス */
+.post-box {
   background: #ffffff;
-  border: 2px solid #ffffff;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 16px;
   box-shadow: 0 4px 14px var(--shadow);
-  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-#mitene-input::placeholder {
-  color: #b8a294;
+#mitene-input {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-family: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  resize: vertical;
 }
 
 #mitene-input:focus {
   outline: none;
   border-color: var(--main);
-  box-shadow: 0 0 0 4px rgba(217, 119, 75, 0.25), 0 4px 14px var(--shadow);
+  background: #ffffff;
 }
 
-/* 登録ボタン */
+.post-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.urgent-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--urgent);
+  cursor: pointer;
+}
+
+.urgent-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--urgent);
+}
+
 #mitene-button {
-  grid-column: 2;
-  min-width: 88px;
-  min-height: 54px;
-  padding: 0 20px;
-  font-size: 17px;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 16px;
   font-weight: bold;
   letter-spacing: 0.1em;
-  color: var(--main);
-  background: #ffffff;
-  border: 2px solid #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 4px 14px var(--shadow);
+  color: #ffffff;
+  background: var(--main);
+  border: none;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, transform 0.05s;
+  transition: background 0.15s, transform 0.05s;
 }
 
 #mitene-button:hover {
-  color: #ffffff;
   background: var(--main-dark);
-  border-color: var(--main-dark);
 }
 
 #mitene-button:active {
   transform: scale(0.97);
 }
 
-/* 名前欄：誰が答えたかを記録するために使う */
-#name-label {
-  margin-top: 16px;
+/* スタッフ名簿設定 */
+.staff-manager {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
   font-size: 14px;
+}
+
+.staff-manager summary {
+  font-weight: bold;
+  color: var(--sub);
+  cursor: pointer;
+}
+
+.staff-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#staff-add-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+#staff-add-button {
+  padding: 0 16px;
+  font-weight: bold;
+  color: var(--main);
+  background: var(--main-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#staff-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.staff-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.staff-tag button {
+  border: none;
+  background: none;
+  color: var(--sub);
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* 答える人の選択エリア */
+.reader-box {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+}
+
+#name-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+#quick-name-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+#quick-name-buttons:empty {
+  display: none;
+}
+
+.quick-name-btn {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.quick-name-btn.is-active {
+  color: #ffffff;
+  background: var(--main);
+  border-color: var(--main);
   font-weight: bold;
 }
 
 #name-input {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 16px;
-  font-size: 16px; /* 入力欄と同じ理由（iPhone の拡大防止） */
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 16px;
   color: inherit;
   background: #ffffff;
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 #name-input:focus {
   outline: none;
   border-color: var(--main);
-  box-shadow: 0 0 0 4px rgba(217, 119, 75, 0.25);
 }
 
 #name-message {
-  margin: 0;
+  margin: 6px 0 0;
   font-size: 14px;
-  color: #b3261e;
+  font-weight: bold;
+  color: var(--urgent);
 }
 
-/* 注意文がないときは、すき間ができないように消す */
 #name-message:empty {
+  display: none;
+}
+
+.unread-counter {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--main-dark);
+}
+
+.unread-counter:empty {
   display: none;
 }
 
 /* 一覧 */
 #mitene-list {
   list-style: none;
-  margin: 20px 0 0;
+  margin: 4px 0 0;
   padding: 0;
-  counter-reset: item;
 }
 
-/* まだ1件もないとき */
 #mitene-list:empty::before {
   content: "まだ共有事項はありません。上の欄に入力して「登録」を押してください。";
   display: block;
@@ -170,78 +300,205 @@ h1::after {
   border-radius: 14px;
 }
 
-/* 一覧の1件：番号付きのカード */
+/* カード1件 */
 #mitene-list li {
-  counter-increment: item;
   position: relative;
-  margin-bottom: 12px;
-  padding: 16px 16px 16px 58px;
+  margin-bottom: 14px;
+  padding: 16px;
   background: #ffffff;
-  border-radius: 14px;
+  border: 2px solid transparent;
+  border-radius: 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  overflow-wrap: anywhere; /* 長い文や URL でもはみ出さない */
+  overflow-wrap: anywhere;
 }
 
-/* 登録した直後の1件だけ動かす。
-   全件に付けると、答えや名前を入れるたびに一覧全体がちらつくため */
+/* 選択中の人がまだ未回答のカード強調 */
+#mitene-list li.is-unread {
+  border-color: var(--main);
+  background: #fffdfb;
+}
+
+/* 緊急かつ未回答のカード */
+#mitene-list li.is-urgent {
+  border-color: var(--urgent);
+}
+
 #mitene-list li.is-new {
   animation: pop-in 0.25s ease-out;
 }
 
-#mitene-list li::before {
-  content: counter(item);
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 30px;
-  height: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 30px;
-  color: var(--main);
-  text-align: center;
-  background: var(--main-light);
-  border-radius: 50%;
+/* カード上部ヘッダー（バッジ＋削除ボタン） */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
-/* 共有事項の文章。
-   HTML は普通、改行を空白として扱う。pre-wrap にすると入力どおりに改行される
-   長文でも画面を埋め尽くさないよう、一定の高さを超えたら枠内でスクロールさせる */
-.item-text {
-  margin: 0;
-  max-height: 180px;       /* 約6〜7行分の高さ */
-  overflow-y: auto;        /* はみ出た分は縦スクロール */
-  padding: 12px;
-  white-space: pre-wrap;
-  background: var(--bg);   /* 薄いクリーム色にして「ここがスクロール枠」と分かりやすくする */
-  border: 1px solid var(--line);
-  border-radius: 10px;
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-/* スクロールを促す案内文（JS で必要なときだけ表示） */
-.scroll-hint {
-  margin: 6px 0 0;
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
   font-size: 12px;
   font-weight: bold;
+  border-radius: 999px;
+}
+
+.badge-num {
   color: var(--main);
+  background: var(--main-light);
 }
 
-.scroll-hint:empty {
-  display: none;
+.badge-urgent {
+  color: #ffffff;
+  background: var(--urgent);
 }
 
-/* 誰が答えたかの一覧 */
-.answer-summary {
-  margin: 8px 0 0;
-  font-size: 13px;
+.badge-unread {
+  color: var(--urgent);
+  background: var(--urgent-light);
+  border: 1px solid var(--urgent);
+}
+
+.badge-done {
+  color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.delete-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--sub);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: var(--urgent);
+  border-color: var(--urgent);
+}
+
+/* 読了進捗バー */
+.read-progress {
+  width: 100%;
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--main);
+  transition: width 0.2s ease;
+}
+
+/* スクロール＆段落チェック領域 */
+.item-body {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* 段落ごとの指差し確認行 */
+.paragraph-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.paragraph-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.paragraph-row:first-child {
+  padding-top: 0;
+}
+
+.paragraph-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--main);
+  cursor: pointer;
+}
+
+.paragraph-text {
+  margin: 0;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+.paragraph-row.is-checked .paragraph-text {
   color: var(--sub);
 }
 
-/* 共有事項ごとの「理解した／理解してない」ボタン */
-#mitene-list li button {
-  margin: 10px 8px 0 0;
-  padding: 8px 14px;
+/* 重要キーワードの伏せ字ボタン */
+.keyword-mask {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 2px;
   font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--urgent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.keyword-mask.is-revealed {
+  color: var(--urgent);
+  background: var(--urgent-light);
+  border: 1px solid var(--urgent);
+  cursor: default;
+}
+
+/* 読了条件の案内表示 */
+.lock-status {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--main-dark);
+  background: var(--main-light);
+  border-radius: 10px;
+}
+
+.lock-status:empty {
+  display: none;
+}
+
+/* 回答ボタン群 */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.answer-btn {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: bold;
   color: var(--main);
   background: var(--main-light);
   border: 1px solid var(--line);
@@ -250,8 +507,7 @@ h1::after {
   transition: opacity 0.2s, background 0.15s, color 0.15s;
 }
 
-/* まだ最後まで読んでいない（disabled）ときのボタン見た目 */
-#mitene-list li button:disabled {
+.answer-btn:disabled {
   color: var(--sub);
   background: #eeeeee;
   border-color: #dddddd;
@@ -259,12 +515,55 @@ h1::after {
   cursor: not-allowed;
 }
 
-/* hover のほかに、自分が選んだ答え（aria-pressed="true"）も濃い色にする
-   ※ :not(:disabled) を付けて、押せないボタンがホバーで反応しないようにする */
-#mitene-list li button:not(:disabled)[aria-pressed="true"],
-#mitene-list li button:not(:disabled):hover {
+.answer-btn:not(:disabled)[aria-pressed="true"],
+.answer-btn:not(:disabled):hover {
   color: #ffffff;
   background: var(--main);
+}
+
+/* 質問メモ入力エリア（「理解してない」選択時） */
+.question-box {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.question-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.question-save-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  background: var(--sub);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 回答集計・未確認者表示 */
+.summary-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.summary-box p {
+  margin: 4px 0 0;
+}
+
+.unconfirmed-text {
+  color: var(--urgent);
+  font-weight: bold;
 }
 
 @keyframes pop-in {
@@ -275,13 +574,5 @@ h1::after {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* とても狭い画面では、ボタンを入力欄の下に回す */
-@media (max-width: 360px) {
-  #mitene-input,
-  #mitene-button {
-    grid-column: 1 / -1;
   }
 }
