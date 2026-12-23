@@ -1,6 +1,5 @@
 /* ヨマセル：見た目（style.css）
-   方針：スマホで押しやすい・読みやすい・あたたかみのあるオレンジとクリーム色
-   index.html は変えずに、id と要素だけで見た目を付ける */
+   方針：スマホで押しやすい・読みやすい・あたたかみのあるオレンジとクリーム色 */
 
 :root {
   --main: #d9774b;        /* メインのテラコッタ（あたたかいオレンジ） */
@@ -115,6 +114,41 @@ h1::after {
   transform: scale(0.97);
 }
 
+/* 名前欄：誰が答えたかを記録するために使う */
+#name-label {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#name-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: 16px; /* 入力欄と同じ理由（iPhone の拡大防止） */
+  color: inherit;
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+#name-input:focus {
+  outline: none;
+  border-color: var(--main);
+  box-shadow: 0 0 0 4px rgba(217, 119, 75, 0.25);
+}
+
+#name-message {
+  margin: 0;
+  font-size: 14px;
+  color: #b3261e;
+}
+
+/* 注意文がないときは、すき間ができないように消す */
+#name-message:empty {
+  display: none;
+}
+
 /* 一覧 */
 #mitene-list {
   list-style: none;
@@ -146,6 +180,11 @@ h1::after {
   border-radius: 14px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   overflow-wrap: anywhere; /* 長い文や URL でもはみ出さない */
+}
+
+/* 登録した直後の1件だけ動かす。
+   全件に付けると、答えや名前を入れるたびに一覧全体がちらつくため */
+#mitene-list li.is-new {
   animation: pop-in 0.25s ease-out;
 }
 
@@ -165,7 +204,21 @@ h1::after {
   border-radius: 50%;
 }
 
-/* 一覧の中にボタンが増えたとき（例：理解した／理解してない）用 */
+/* 共有事項の文章。
+   HTML は普通、改行を空白として扱う。pre-wrap にすると入力どおりに改行される */
+.item-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* 誰が答えたかの一覧 */
+.answer-summary {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* 共有事項ごとの「理解した／理解してない」ボタン */
 #mitene-list li button {
   margin: 10px 8px 0 0;
   padding: 8px 14px;
@@ -177,6 +230,8 @@ h1::after {
   cursor: pointer;
 }
 
+/* hover のほかに、自分が選んだ答え（aria-pressed="true"）も濃い色にする */
+#mitene-list li button[aria-pressed="true"],
 #mitene-list li button:hover {
   color: #ffffff;
   background: var(--main);
